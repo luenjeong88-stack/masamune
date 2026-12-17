@@ -9,9 +9,9 @@
 <style>
 :root{--sky:#7dbdec;--sky2:#c3e2f9;--ink:#2a4863;--sub:#86a3bb;--paper:rgba(255,255,255,.95);color-scheme:light}
 *{box-sizing:border-box}
-html{overflow-x:hidden;background:#eaf5ff;-webkit-text-size-adjust:100%}
+html{overflow-x:clip;background:#eaf5ff;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-  padding:calc(env(safe-area-inset-top,0px) + 46px) 18px calc(env(safe-area-inset-bottom,0px) + 150px);display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+  padding:calc(env(safe-area-inset-top,0px) + 46px) 18px calc(env(safe-area-inset-bottom,0px) + 150px);display:flex;flex-direction:column;align-items:center;overflow-x:clip}
 .jp{font-family:"Zen Maru Gothic","M PLUS Rounded 1c","Pretendard","Hiragino Maru Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif}
 
 /* 배경: 하늘색 그라데이션 + 오선지 */
@@ -194,7 +194,7 @@ h1{font-family:"Zen Antique","Shippori Mincho B1","Shippori Mincho","Hiragino Mi
     }
     root.addEventListener('mouseover', on, true);
     root.addEventListener('focusin', on, true);
-    root.addEventListener('touchstart', on, true);
+    root.addEventListener('touchstart', on, {capture:true, passive:true});
 
     /* 접혀 있는 각주 모음·챕터 안으로 이동할 때 저절로 펼쳐지게 한다 */
     function openTo() {
@@ -249,7 +249,7 @@ h1{font-family:"Zen Antique","Shippori Mincho B1","Shippori Mincho","Hiragino Mi
       var w=e.target.closest&&e.target.closest('.nw-fnwrap');if(!w)return;
       e.stopPropagation();
       if(ev==='mouseover')place(w);
-    },true);
+    },{capture:true,passive:true});
   });
   box.addEventListener('click',function(e){
     var t=e.target,w=t.closest&&t.closest('.nw-fnwrap');

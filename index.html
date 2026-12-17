@@ -444,6 +444,11 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 .strip .cp .ch path{fill:#9d9a95!important;stroke:none!important}
 .strip.b .cp .ch path{fill:#cfcac1!important}
 .strip .sk{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
+
+/* ===== 히든 버튼: 번지는 블러 빛 ===== */
+.hh:after{display:block!important;content:""!important;position:absolute!important;left:50%!important;top:50%!important;inset:auto;width:38px!important;height:38px!important;margin:-19px 0 0 -19px!important;border-radius:50%!important;box-shadow:none!important;background:radial-gradient(circle,rgba(255,255,255,.7) 0,rgba(255,255,255,.28) 38%,rgba(255,255,255,0) 70%)!important;filter:blur(6px);opacity:.55!important;animation:hb 2.4s ease-in-out infinite!important;pointer-events:none;z-index:1}
+.hh:nth-of-type(2n):after{animation-delay:-.9s!important}
+@keyframes hb{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.95;transform:scale(1.35)}}
 </style>
 </head>
 <body>
